@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#008ea0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Link-Air" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Link-Air</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand-link" href="#" aria-label="Link-Air home">
+        <img src="./LinkAirlogo.png" alt="Link-Air" />
+      </a>
+      <form class="search-bar" id="scannerForm">
+        <label>
+          <span>Airport</span>
+          <select id="airport">
+            <option value="JFK">JFK - New York</option>
+            <option value="LHR">LHR - London</option>
+            <option value="FRA">FRA - Frankfurt</option>
+            <option value="CDG">CDG - Paris</option>
+          </select>
+        </label>
+        <label>
+          <span>Interest</span>
+          <select id="interest">
+            <option value="Business Development">Business Development</option>
+            <option value="Product Management">Product Management</option>
+            <option value="Legal">Legal</option>
+            <option value="HR">HR</option>
+            <option value="Investment">Investment</option>
+          </select>
+        </label>
+        <button class="primary-action" type="submit">Scan</button>
+      </form>
+      <nav class="nav-actions" aria-label="Primary">
+        <button type="button" aria-label="Network">Net</button>
+        <button type="button" aria-label="Messages">Msg</button>
+        <button type="button" aria-label="Notifications">New</button>
+      </nav>
+    </header>
+
+    <main class="app-grid">
+      <aside class="left-rail" aria-label="Profile">
+        <section class="profile-card">
+          <div class="cover"></div>
+          <div class="avatar" aria-hidden="true">AA</div>
+          <h1>Amir Adari</h1>
+          <p>Business development leader focused on US market expansion and B2B partnerships.</p>
+          <dl>
+            <div><dt>Checked in</dt><dd id="airportName">JFK - New York</dd></div>
+            <div><dt>Nearby</dt><dd id="nearbyCount">24 travelers</dd></div>
+            <div><dt>Window</dt><dd><strong id="windowValue">98</strong> min</dd></div>
+          </dl>
+        </section>
+
+        <section class="filter-card">
+          <h2>Availability</h2>
+          <label>
+            Time before boarding
+            <input id="window" type="range" min="30" max="180" value="98" step="15" />
+          </label>
+          <p>Link-Air ranks people by proximity, business relevance, and overlapping pre-flight time.</p>
+        </section>
+
+        <section class="insight-card">
+          <h2>Airport opportunity</h2>
+          <div class="stat"><strong>98 min</strong><span>average idle wait per flight</span></div>
+          <div class="stat"><strong>455M</strong><span>solo business trips per year</span></div>
+          <div class="stat"><strong>4.68B</strong><span>expected passengers in 2025</span></div>
+        </section>
+      </aside>
+
+      <section class="feed" aria-label="Networking feed">
+        <article class="composer-card">
+          <div class="mini-avatar" aria-hidden="true">AA</div>
+          <div>
+            <p class="eyebrow">Live at your terminal</p>
+            <h2>Find business travelers worth meeting before boarding.</h2>
+          </div>
+          <button class="primary-action" type="submit" form="scannerForm">Refresh matches</button>
+        </article>
+
+        <article class="map-card" aria-label="Nearby map">
+          <div class="map-heading">
+            <div>
+              <p class="eyebrow">Location scan</p>
+              <h2>People around your gate</h2>
+            </div>
+            <span><span class="pulse"></span> Real time</span>
+          </div>
+          <div class="terminal-map">
+            <div class="runway"></div>
+            <button class="map-pin self" type="button" style="--x: 49%; --y: 58%" aria-label="You are near gate B12">You</button>
+            <button class="map-pin active" type="button" style="--x: 68%; --y: 35%" data-person="maya" aria-label="Maya near lounge">M</button>
+            <button class="map-pin" type="button" style="--x: 32%; --y: 42%" data-person="jon" aria-label="Jon near coffee bar">J</button>
+            <button class="map-pin" type="button" style="--x: 72%; --y: 71%" data-person="sofia" aria-label="Sofia near gate C8">S</button>
+            <button class="map-pin" type="button" style="--x: 25%; --y: 73%" data-person="lior" aria-label="Lior near security exit">L</button>
+            <div class="scan-ring ring-one"></div>
+            <div class="scan-ring ring-two"></div>
+            <div class="scan-ring ring-three"></div>
+          </div>
+        </article>
+
+        <section class="match-section">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Suggested connections</p>
+              <h2 id="matchTitle">Best matches for Business Development</h2>
+            </div>
+            <span id="flightDate">Flight date: today</span>
+          </div>
+          <div class="match-list" id="matchList"></div>
+        </section>
+      </section>
+
+      <aside class="right-rail" aria-label="Selected traveler">
+        <section class="request-panel">
+          <p class="eyebrow">Warm introduction</p>
+          <h2 id="selectedName">Maya Cohen</h2>
+          <div class="selected-profile" id="selectedProfile"></div>
+          <div class="request-copy" id="requestCopy"></div>
+          <div class="request-actions">
+            <button class="secondary-action" id="rejectButton" type="button">Pass</button>
+            <button class="primary-action" id="requestButton" type="button">Send request</button>
+          </div>
+          <div class="activity-feed" id="activityFeed" aria-live="polite"></div>
+        </section>
+
+        <section class="workflow-card">
+          <h2>How it works</h2>
+          <ol>
+            <li><strong>Check in</strong><span>Share airport, flight date, and live availability.</span></li>
+            <li><strong>Scan</strong><span>Discover travelers with relevant business interests.</span></li>
+            <li><strong>Meet</strong><span>Send a short request and connect before boarding.</span></li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+
+    <nav class="mobile-tabs" aria-label="Mobile navigation">
+      <a href="#" aria-current="page"><span>Home</span></a>
+      <a href="#matchList"><span>Matches</span></a>
+      <a href="#selectedName"><span>Request</span></a>
+      <a href="#airportName"><span>Profile</span></a>
+    </nav>
+
+    <script src="./db.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  - type: static
+    name: link-air
+    env: static
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
